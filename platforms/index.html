@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>全部2079个赚钱平台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC',sans-serif;line-height:1.5}
+.h{background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:14px 16px;position:sticky;top:0;z-index:100;text-align:center}
+.h h1{font-size:16px;color:#58a6ff}.h p{font-size:11px;color:#8b949e;margin-top:2px}
+.fb{display:flex;gap:6px;padding:8px 12px;background:#161b22;overflow-x:auto;border-bottom:1px solid #30363d}
+.fb button{flex-shrink:0;padding:5px 12px;border-radius:14px;border:1px solid #30363d;background:#21262d;color:#8b949e;font-size:11px;cursor:pointer}
+.fb button.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.s{padding:8px 12px;background:#161b22;position:sticky;top:52px;z-index:99;border-bottom:1px solid #30363d}
+.s input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:14px;outline:none}
+.s input:focus{border-color:#58a6ff}
+.c{border-bottom:1px solid #161b22}
+.ct{padding:8px 16px;background:#161b22;font-size:12px;font-weight:700;color:#58a6ff;display:flex;justify-content:space-between}
+.ct span{color:#6e7681;font-size:10px;font-weight:400}
+.p{padding:6px 16px 6px 28px;font-size:13px;color:#c9d1d9;border-bottom:1px solid #161b22}
+.p b{color:#484f58;font-size:10px;margin-right:6px}
+.p .t{font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px}
+.t.cn{background:#23863622;color:#3fb950}.t.ai{background:#8957e522;color:#bc8cff}.t.wx{background:#f0883e22;color:#f0883e}
+.hl{background:rgba(210,153,34,.12)!important}
+.f{text-align:center;padding:20px 16px;color:#484f58;font-size:11px;line-height:1.8}
+.nr{text-align:center;padding:40px;color:#484f58;display:none}
+</style>
+</head>
+<body>
+<div class="h"><h1>🌍 全部2079个赚钱平台</h1><p>345个分类 · 1532个唯一平台</p></div>
+<div class="s"><input id="q" placeholder="🔍 搜索平台..." oninput="filter()"></div>
+<div class="fb" id="fb">
+<button class="on" onclick="setF('all',this)">全部</button>
+<button onclick="setF('cn',this)">🇨🇳国内</button>
+<button onclick="setF('ai',this)">🤖AI</button>
+<button onclick="setF('intl',this)">🌍国际</button>
+<button onclick="setF('wx',this)">💚微信</button>
+<button onclick="setF('ap',this)">💙支付宝</button>
+</div>
+<div id="nr" class="nr">未找到匹配的平台</div>
+<div id="l"></div>
+<div class="f">📊 2079个平台 · 345个分类<br>📅 2026-07-30更新<br>⚠️ 收益仅供参考</div>
+<script src="data.js"></script>
+<script>
+var D=DATA.cats,f='all',cn_kw=['闲鱼','抖音','小红书','微信','支付宝','淘宝','天猫','京东','拼多多','快手','知乎','b站','百度','腾讯','阿里','网易','猪八戒','一品','程序员','电鸭','众人帮','赏帮','趣闲','知识星球','小鹅通','千聊','荔枝','得到','网易云','腾讯课堂','淘宝客','即梦','可灵','海艺','智谱','文心','造物','硅基','扣子','coze','字节','火山','飞书','钉钉','美图','剪映','公众号','视频号','小程序','中文','国内','中国','一亩田','懂车','企鹅','知聊','即客','收奖','云途','接单社','塔猴','澜算','makeria','siliconflow'],
+ai_kw=['ai','gpt','agent','智能体','bot','llm','openai','claude','gemini','midjourney','stable','diffusion','prompt','coze','dify','扣子','文心','智谱','通义','deepseek','suno','heygen','elevenlabs','rlhf','dataannotation','outlier','surge','merc','alignerr','remotasks','ai训练','ai绘画','ai生成'],
+wx_kw=['微信','wechat','公众号','视频号','小程序'],
+ap_kw=['支付宝','alipay','蚂蚁'];
+function isCn(n){n=n.toLowerCase();for(var i=0;i<cn_kw.length;i++)if(n.indexOf(cn_kw[i])>=0)return 1;return 0}
+function isAi(n){n=n.toLowerCase();for(var i=0;i<ai_kw.length;i++)if(n.indexOf(ai_kw[i])>=0)return 1;return 0}
+function isWx(n){n=n.toLowerCase();for(var i=0;i<wx_kw.length;i++)if(n.indexOf(wx_kw[i])>=0)return 1;return 0}
+function isAp(n){n=n.toLowerCase();for(var i=0;i<ap_kw.length;i++)if(n.indexOf(ap_kw[i])>=0)return 1;return 0}
+function render(){
+var l=document.getElementById('l'),h='',num=0;
+for(var i=0;i<D.length;i++){
+var c=D[i],plats=c[1],vis='';
+for(var j=0;j<plats.length;j++){
+var n=plats[j],nl=n.toLowerCase();
+num++;
+var cn=isCn(nl),ai=isAi(nl),wx=isWx(nl),ap=isAp(nl),intl=cn?0:1;
+var tags='';
+if(cn)tags+='<span class="t cn">国内</span>';
+if(ai)tags+='<span class="t ai">AI</span>';
+if(wx)tags+='<span class="t wx">微信</span>';
+if(ap)tags+='<span class="t wx">支付宝</span>';
+vis+='<div class="p" data-n="'+nl+'" data-cn="'+cn+'" data-ai="'+ai+'" data-wx="'+wx+'" data-ap="'+ap+'" data-intl="'+intl+'"><b>'+num+'</b><span>'+n+'</span>'+tags+'</div>';
+}
+h+='<div class="c" data-cat="'+c[0]+'"><div class="ct"><span>'+c[0]+'</span><span>'+plats.length+'个</span></div>'+vis+'</div>';
+}
+l.innerHTML=h;
+}
+function setF(v,b){f=v;document.querySelectorAll('#fb button').forEach(function(x){x.className=''});b.className='on';filter()}
+function filter(){
+var q=document.getElementById('q').value.toLowerCase().trim();
+var cs=document.querySelectorAll('.c'),found=false;
+cs.forEach(function(c){
+var ps=c.querySelectorAll('.p'),v=0;
+ps.forEach(function(p){
+var n=p.getAttribute('data-n');
+var show=true;
+if(f=='cn'&&p.getAttribute('data-cn')!='1')show=false;
+if(f=='ai'&&p.getAttribute('data-ai')!='1')show=false;
+if(f=='intl'&&p.getAttribute('data-intl')!='1')show=false;
+if(f=='wx'&&p.getAttribute('data-wx')!='1')show=false;
+if(f=='ap'&&p.getAttribute('data-ap')!='1')show=false;
+if(q&&n.indexOf(q)<0)show=false;
+if(show){p.style.display='block';p.className='p'+(q?' hl':'');v++;found=true}
+else{p.style.display='none'}
+});
+c.style.display=v>0?'block':'none';
+});
+document.getElementById('nr').style.display=found?'none':'block';
+}
+render();
+</script>
+</body>
+</html>
